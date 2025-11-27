@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySocial — Inicio</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+          
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MySocial</div>
+
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+
+            <li class="dropdown">
+                <a class="drop-btn">Secciones ▼</a>
+                <div class="dropdown-content">
+                    <a href="social_media.html">Multimedia</a>
+                    <a href="social_comentario.html">Comentarios</a>
+                    <a href="social_noticias.html">Noticias</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a class="drop-btn">Perfil ▼</a>
+                <div class="dropdown-content">
+                    <a href="#">Ver Perfil</a>
+                    <a href="login.html">Iniciar Sesión</a> 
+                </div>
+            </li>
+        </ul>
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#">Inicio</a>
+
+        <button class="mobile-dropdown-btn" onclick="toggleSubMenu('sub1')">
+            Secciones ▼
+        </button>
+        <div class="mobile-submenu" id='sub1'>
+            <a href="social_media.html">Multimedia</a>
+            <a href="social_comentario.html">Comentarios</a>
+            <a href="social_noticias.html">Noticias</a>
+        </div>
+        
+        <button class="mobile-dropdown-btn" onclick="toggleSubMenu('sub2')">
+            Perfil ▼
+        </button>
+        <div class="mobile-submenu" id='sub2'>
+            <a href="#">Ver Perfil</a>
+            <a href="login.html">Iniciar Sesión</a>
+        </div>
+    </div>
+
+    <header class="hero">
+        <h1>Bienvenido a MySocial</h1> 
+        <p>Tu mini red social </p>
+    </header>
+
+    <section class="cards-container">
+        <div class="card">
+            <i class="fas fa-image icon"></i>
+            <h3>Multimedia</h3>
+            <p>Imágenes, videos y audio con likes.</p>
+            <a href="social_media.html" class="btn">Entrar</a>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-comments icon"></i>
+            <h3>Comentarios</h3>
+            <p>3 secciones con like.</p>
+            <a href="social_comentario.html" class="btn">Entrar</a>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-newspaper icon"></i>
+            <h3>Noticias</h3>
+            <p>Artículos simples con reacción.</p>
+            <a href="social_noticias.html" class="btn">Entrar</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 — Proyecto MySocial
+    </footer>
+
+    <script>
+        // --- FUNCIONES DEL MENÚ MÓVIL Y DROPDOWNS ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        function toggleSubMenu(id) {
+            const subMenu = document.getElementById(id);
+            subMenu.classList.toggle('active');
+        }
+
+        // --- SCRIPT DE BIENVENIDA DINÁMICA Y SOLICITUD DE NOMBRE ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const elementoTitulo = document.querySelector('.hero h1');
+            const hora = new Date().getHours();
+            let saludo;
+            let nombreUsuario;
+
+            // 1. Verificar si el nombre ya está guardado en la sesión
+            nombreUsuario = sessionStorage.getItem('MySocialUserName');
+            
+            // 2. Si no hay nombre guardado, pedirlo
+            if (!nombreUsuario) {
+                nombreUsuario = prompt("¡Bienvenido! Por favor, ingresa tu nombre para personalizar tu saludo:");
+                
+                if (!nombreUsuario || nombreUsuario.trim() === "") {
+                    nombreUsuario = "Visitante";
+                }
+                
+                sessionStorage.setItem('MySocialUserName', nombreUsuario);
+            }
+
+            // 3. Determinar el saludo según la hora
+            if (hora >= 5 && hora < 12) {
+                saludo = "Buenos días";
+            } else if (hora >= 12 && hora < 19) {
+                saludo = "Buenas tardes";
+            } else {
+                saludo = "Buenas noches";
+            }
+
+            // 4. Aplicar el saludo al título h1
+            if (elementoTitulo) {
+                // Formatear el nombre: capitalizar la primera letra y el resto en minúsculas
+                const nombreFormateado = nombreUsuario.charAt(0).toUpperCase() + nombreUsuario.slice(1).toLowerCase();
+                elementoTitulo.textContent = `${saludo}, ${nombreFormateado}`;
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

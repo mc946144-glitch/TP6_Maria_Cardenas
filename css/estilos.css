@@ -1,0 +1,292 @@
+/* ---------------------------------- */
+/*         CSS UNIFICADO Y RESPONSIVE     */
+/* ---------------------------------- */
+
+/* ===== Variables de Color (Púrpura/Lila) ===== */
+:root {
+    --color-principal: #6f0dac;        /* Púrpura Principal (Navbar) */
+    --color-principal-hover: #660281;  /* Púrpura Oscuro (Hover / Fondo Menú Móvil) */
+    --color-secundario: #9214cd;       /* Púrpura Claro (Dropdown) */
+    --color-fondo: #eef2f6;            /* Gris muy claro (Body) */
+    --color-fondo-claro: #ffffff;      /* Blanco (Cards) */
+    --color-acento-card: #6d07c7;      /* Púrpura Iconos */
+    --color-submenu-oscuro: #500466;   /* Púrpura para Submenús Móviles */
+}
+
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: var(--color-fondo);
+}
+
+/* -------------------------- */
+/*       NAVBAR (Desktop)     */
+/* -------------------------- */
+.navbar {
+    background: var(--color-principal); 
+    padding: 15px 30px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a, .drop-btn {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+
+.nav-links li a:hover, .drop-btn:hover {
+    background-color: var(--color-principal-hover);
+    border-radius: 5px;
+}
+
+/* --- Dropdown (Escritorio) --- */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none; 
+    position: absolute;
+    background: var(--color-secundario);
+    min-width: 160px;
+    box-shadow: 0 8px 16px 0px rgba(0,0,0,0.3);
+    z-index: 10;
+    border-radius: 0 0 5px 5px;
+    top: 100%;
+    left: 0;
+    padding: 0;
+}
+
+.dropdown-content a {
+    padding: 12px 16px;
+    color: white;
+    display: block;
+    text-decoration: none;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* -------------------------- */
+/*       MOBILE MENU          */
+/* -------------------------- */
+.hamburger {
+    /* Oculto en desktop, visible en móvil */
+    display: none; 
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.mobile-menu {
+    /* CORRECCIÓN DE ERRORES: Control de altura y opacidad para la transición */
+    height: 0;
+    opacity: 0;
+    overflow: hidden; 
+    transition: all 0.4s ease-in-out; 
+    
+    position: absolute; 
+    top: 60px; /* Debajo de la navbar */
+    left: 0;
+    width: 100%;
+    z-index: 9;
+
+    flex-direction: column;
+    background: var(--color-principal-hover);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* La clase 'active' que añade JavaScript */
+.mobile-menu.active {
+    height: auto; 
+    opacity: 1;
+    display: flex; 
+    padding: 15px 0;
+}
+
+.mobile-menu a,
+.mobile-dropdown-btn { 
+    color: white;
+    padding: 15px 20px;
+    text-align: left;
+    border: none;
+    background: none;
+    cursor: pointer;
+    width: 100%; 
+    text-decoration: none;
+}
+
+.mobile-submenu {
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    padding-left: 20px;
+    background: var(--color-submenu-oscuro); 
+}
+
+.mobile-submenu.active {
+    display: flex;
+}
+
+/* -------------------------- */
+/*       HERO Y CARDS HOME    */
+/* -------------------------- */
+.hero {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Grid del Index (3 columnas) */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 25px;
+    padding: 20px;
+}
+
+.card {
+    background: var(--color-fondo-claro);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    
+    /* Configuración para alinear botón al fondo (si es necesario) */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card .icon {
+    font-size: 40px;
+    color: var(--color-acento-card);
+}
+
+.btn {
+    padding: 8px 15px;
+    background: #9f0ad0;
+    color: white;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+/* --------------------------------- */
+/*       MEDIA CARDS (Contenido)     */
+/* --------------------------------- */
+.media-grid,
+.comment-grid,
+.news-grid {
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.media-card,
+.comment-card,
+.news-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    
+    /* Configuración clave para la presentación vertical con like abajo */
+    display: flex;
+    flex-direction: column; 
+    text-align: left; 
+    justify-content: space-between; 
+}
+
+/* Estilo para imágenes y videos */
+.media-item, .comment-img, .news-img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    height: 200px; /* Alto fijo o relativo para consistencia */
+    object-fit: cover;
+}
+
+/* Contenedor para alinear el Like y el Contador (Nuevo) */
+.like-container {
+    display: flex;
+    align-items: center;
+    margin-top: 10px; 
+    padding-top: 5px;
+    border-top: 1px solid #eee;
+    justify-content: flex-start; /* Like a la izquierda */
+}
+
+.like-btn {
+    font-size: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.like-count {
+    font-size: 18px;
+}
+
+/* -------------------------- */
+/*       RESPONSIVE           */
+/* -------------------------- */
+@media(max-width: 768px) {
+    
+    /* 1. Navbar: Ocultar enlaces de escritorio y mostrar hamburguesa */
+    .nav-links {
+        display: none; 
+    }
+
+    .hamburger {
+        display: block; 
+    }
+    
+    /* 2. Contenedores: Forzar una sola columna */
+    .cards-container,
+    .media-grid,
+    .comment-grid,
+    .news-grid {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    /* 3. Ajuste de espaciado */
+    body {
+        padding-top: 0; 
+    }
+}
+/* Animación para el botón de Like (Opcional) */
+.like-btn.liked-animation {
+    transform: scale(1.2); /* Hace que el botón crezca un poco */
+    transition: transform 0.1s ease-in-out;
+    color: gold; /* Cambia el color si es una estrella */
+}
